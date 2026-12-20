@@ -111,6 +111,8 @@
   .card-icon.pulse-bg { background:linear-gradient(135deg,var(--navy),var(--navy-deep)); }
   .card-icon-glow { position:absolute; top:-40px; right:-40px; width:150px; height:150px; border-radius:50%; }
   .card-icon.pulse-bg .card-icon-glow { background:radial-gradient(circle, rgba(212,168,67,0.2), transparent 70%); }
+  .card-icon.teriwo-bg { background:linear-gradient(135deg,#1d4a3f,#14322b); }
+  .card-icon.teriwo-bg .card-icon-glow { background:radial-gradient(circle, rgba(180,136,77,0.24), transparent 70%); }
   .card-body { padding:0.4rem 1.9rem 1.9rem; }
   .card-body.pad-top { padding-top:1.5rem; }
   .card-tag { display:flex; align-items:center; gap:0.7rem; margin-bottom:0.75rem; }
@@ -183,6 +185,8 @@
   .pulse-items { display:grid; grid-template-columns:repeat(3,1fr); gap:1.75rem; margin-top:2.75rem; }
   .pulse-items h4 { font-size:0.92rem; font-weight:600; color:var(--ink); margin-bottom:0.35rem; }
   .pulse-items p { font-size:0.84rem; color:var(--muted); line-height:1.6; }
+  .product-cta { display:inline-flex; align-items:center; gap:0.6rem; margin-top:2.75rem; padding:0.95rem 1.8rem; font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; border-radius:2px; background:var(--navy-deep); color:var(--paper); border:1px solid var(--navy-deep); transition:all .25s; }
+  .product-cta:hover { background:var(--gold-light); border-color:var(--gold-light); color:var(--navy-deep); }
 
   /* ── ABOUT ── */
   .about-grid { display:grid; grid-template-columns:0.9fr 1.1fr; gap:4rem; align-items:start; }
@@ -430,6 +434,18 @@
           <span class="card-more">View details <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
         </div>
       </button>
+      <button class="card" type="button" data-product="teriwo">
+        <div class="card-icon teriwo-bg">
+          <div class="card-icon-glow"></div>
+          <svg width="72" height="72" viewBox="20 20 60 60" aria-hidden="true" style="position:relative;"><path d="M30 62 Q50 25 70 62" stroke="#f6f4ef" stroke-width="4.2" fill="none" stroke-linecap="round"></path><circle cx="30" cy="62" r="7.5" fill="#f6f4ef"></circle><circle cx="70" cy="62" r="7.5" fill="#f6f4ef"></circle><circle cx="50" cy="43" r="9" fill="#b4884d"></circle></svg>
+        </div>
+        <div class="card-body pad-top">
+          <div class="card-tag"><span class="card-tag-num">02</span><span class="card-tag-name">Teriwo</span></div>
+          <div class="card-title">Estimating &amp; Quoting App for UK Builders</div>
+          <p class="card-desc">Site notes, photos and voice in; a quote priced from the builder's own rates out. The AI proposes the scope but never sets a price.</p>
+          <span class="card-more">View details <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+        </div>
+      </button>
     </div>
 
     <!-- PRODUCT DETAIL -->
@@ -437,6 +453,7 @@
       <div class="detail-bar">
         <div class="detail-tabs">
           <button class="tab" type="button" data-product-tab="pulse"><span>01</span> PULSE</button>
+          <button class="tab" type="button" data-product-tab="teriwo"><span>02</span> Teriwo</button>
         </div>
         <button class="link-back" type="button" data-product-close>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
@@ -445,7 +462,7 @@
       </div>
 
       <!-- PULSE DETAIL -->
-      <div id="pulseDetail" class="pulse-detail">
+      <div id="pulseDetail" class="pulse-detail" data-product-panel="pulse">
         <div class="kicker" style="margin-bottom:1.5rem;">
           <span class="detail-tag-num">01</span>
           <span class="kicker-text">Licensed Framework IP</span>
@@ -464,6 +481,26 @@
           <div class="item"><h4>Resource Classification</h4><p>Mandatory, recommended, conditional — each with named absence responses. Readiness assesses capabilities, not inventory.</p></div>
           <div class="item"><h4>Verify, Recover, Refuse</h4><p>Typed verification gates, viable recovery confirmed before execution begins, and first-class refuse logic.</p></div>
         </div>
+      </div>
+
+      <!-- TERIWO DETAIL -->
+      <div id="teriwoDetail" class="pulse-detail hidden" data-product-panel="teriwo">
+        <div class="kicker" style="margin-bottom:1.5rem;">
+          <span class="detail-tag-num">02</span>
+          <span class="kicker-text">Software · Estimating for UK builders</span>
+        </div>
+        <div class="pulse-quote">Price the job before you leave the drive. Talk, type or photograph the job on site, agree the scope, and send a quote priced from your own rates.</div>
+        <p class="pulse-p">Teriwo is the estimating app we built for UK builders. Its AI reads site notes, voice and photos — plus any drawings and documents added to the project — and proposes the work the job needs, with the points to check before leaving site. The builder corrects anything that is wrong, then adds it to scope.</p>
+        <p class="pulse-p">The AI never sets a price. Every figure on a quote comes from the builder's own price list or a material cost looked up live at their chosen suppliers, so every line can be stood behind. Anything assumed is shown for confirmation, and a rate corrected once is used on every future quote.</p>
+        <div class="pulse-items">
+          <div class="item"><h4>Quotes that look the part</h4><p>A clean PDF on the builder's letterhead, with optional before-and-after pictures. Customers accept online through a private link.</p></div>
+          <div class="item"><h4>The finished look</h4><p>Turns a site photo into a realistic picture of the finished work, so the customer can see what they are paying for.</p></div>
+          <div class="item"><h4>Invoices paid by bank</h4><p>Deposits, stage payments and final invoices, paid straight from the customer's project page via the builder's own GoCardless account.</p></div>
+          <div class="item"><h4>A portal for the customer</h4><p>The job planned as stages on a shared timeline. Customers check progress with a 6-digit code instead of calling.</p></div>
+          <div class="item"><h4>A dashboard that chases</h4><p>What is in progress, what is won and waiting, and which sent quotes need a follow-up — one tap to chase.</p></div>
+          <div class="item"><h4>Customers, expenses, advice</h4><p>Households and contacts in one place, year-end-ready expenses with receipts, and Ask: an advice chat that never touches prices.</p></div>
+        </div>
+        <a class="product-cta" href="https://get.teriwo.com/" target="_blank" rel="noopener">Visit Teriwo <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
       </div>
     </div>
   </section>
@@ -768,12 +805,13 @@
   // ── Products ──
   var productGrid = document.getElementById('productGrid');
   var productDetail = document.getElementById('productDetail');
-  var pulseDetail = document.getElementById('pulseDetail');
+  var productPanels = productDetail.querySelectorAll('[data-product-panel]');
   var productTabs = productDetail.querySelectorAll('[data-product-tab]');
 
   function showProduct(which) {
-    var isPulse = which === 'pulse';
-    pulseDetail.classList.toggle('hidden', !isPulse);
+    productPanels.forEach(function (p) {
+      p.classList.toggle('hidden', p.getAttribute('data-product-panel') !== which);
+    });
     productTabs.forEach(function (t) {
       t.classList.toggle('active', t.getAttribute('data-product-tab') === which);
     });
