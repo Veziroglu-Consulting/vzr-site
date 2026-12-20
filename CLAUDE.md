@@ -23,7 +23,14 @@ root and is deliberately never deployed.
 ## Deploying
 
 **Push to `main` and it goes live in ~20s.** Cloudflare Workers Builds is connected to
-`Vzr757/vzr-site`; it runs `npm ci` then `npx wrangler deploy`. No manual step.
+`Veziroglu-Consulting/vzr-site`; it runs `npm ci` then `npx wrangler deploy`. No manual step.
+
+**Confirm Cloudflare actually built it.** Every push to `main` should get a
+`Workers Builds: vzr-site` check on the commit. The `build` / `deploy` checks from
+GitHub Actions are **GitHub Pages**, not the live site — green there proves nothing.
+If the Cloudflare check is missing, the Git connection is broken (this happened when the
+repo moved from `Vzr757` to the `Veziroglu-Consulting` org): reconnect it under
+Workers & Pages → `vzr-site` → Settings → Build.
 
 `npx wrangler deploy` still works locally if needed (run it from the repo root).
 
